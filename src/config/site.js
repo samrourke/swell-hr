@@ -5,10 +5,10 @@
    ============================================================ */
 
 export const site = {
-  name: "Site Name",
+  name: "Swell HR",
   // Used as the default <title> on the home page. Lead with what
   // the business does + where, then the brand name.
-  title: "What We Do in Location | Site Name",
+  title: "What We Do in Location | Swell HR",
   // ~150–160 characters. Written for humans; shown in search results.
   description:
     "One or two sentences describing the business, what it offers and where. This is what shows under the title in Google.",
@@ -24,7 +24,7 @@ export const site = {
     url: "/World.png",
     width: 980,
     height: 980,
-    alt: "Site Name",
+    alt: "Swell HR",
   },
 
   // Browser UI colour on mobile — usually matches --background.
