@@ -1,0 +1,124 @@
+.testimonials {
+  position: relative;
+  padding: var(--section-y) var(--gutter);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: var(--space-xl) clamp(2rem, 6vw, 7rem);
+  align-items: start;
+  min-height: 26rem;
+}
+
+.left {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.blob {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  padding-top: 1.2rem;
+  border-radius: 58% 42% 47% 53% / 52% 61% 39% 48%;
+  background: var(--tide);
+  color: var(--oat);
+  font-family: var(--font-serif);
+  font-size: 4.5rem;
+  line-height: 1;
+}
+
+.pull {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 1.2rem + 2.8vw, 4.2rem);
+  font-weight: 350;
+  font-variation-settings: "SOFT" 100, "opsz" 96;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  max-width: 18ch;
+}
+
+.cite {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.cite span {
+  font-size: var(--fs-small);
+  color: var(--moss);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: clamp(1.5rem, 2.6vw, 2.5rem);
+  background: var(--oat);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  color: var(--charcoal-soft);
+  font-size: 0.98rem;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+}
+
+.ctrl {
+  justify-content: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 50%;
+  border: 1px solid var(--hairline);
+  font-size: 1.2rem;
+  transition: background var(--duration) var(--ease), color var(--duration) var(--ease);
+}
+
+.ctrl:hover {
+  background: var(--moss);
+  color: var(--oat);
+  border-color: var(--moss);
+}
+
+.count {
+  min-width: 4rem;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+}
+
+.count span {
+  color: var(--tide);
+}
+
+@media (max-width: 900px) {
+  .stage {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 901px) {
+  /* Long stories scroll inside the card rather than stretching the page */
+  .body {
+    max-height: 30rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--tide) transparent;
+  }
+}

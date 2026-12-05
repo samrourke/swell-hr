@@ -1,0 +1,50 @@
+.statement {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  padding: var(--section-y) var(--gutter) calc(var(--section-y) * 0.6);
+  background: var(--oat);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  box-shadow: 0 -1px 0 var(--hairline);
+}
+
+.text {
+  max-width: 22ch;
+  font-family: var(--font-serif);
+  font-size: var(--fs-lead);
+  font-size: clamp(1.9rem, 1rem + 3.6vw, 4.8rem);
+  font-weight: 350;
+  font-variation-settings: "SOFT" 100, "opsz" 96;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.word {
+  will-change: opacity;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.9em;
+  height: 0.9em;
+  border-radius: var(--radius-pill);
+  background: var(--tide);
+  vertical-align: 0.05em;
+}
+
+.pillClay {
+  background: var(--clay);
+}
+
+.pill svg {
+  width: 62%;
+  fill: none;
+  stroke: var(--oat);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  overflow: visible;
+}

@@ -8,10 +8,10 @@ export const site = {
   name: "Swell HR",
   // Used as the default <title> on the home page. Lead with what
   // the business does + where, then the brand name.
-  title: "What We Do in Location | Swell HR",
+  title: "Straightforward HR Support & Workplace Mediation in London | Swell HR",
   // ~150–160 characters. Written for humans; shown in search results.
   description:
-    "One or two sentences describing the business, what it offers and where. This is what shows under the title in Google.",
+    "Bespoke, common-sense HR support and workplace mediation for charities, purpose-led organisations and small businesses. Straightforward HR, without the stress.",
 
   // Production URL, no trailing slash. Drives canonicals, OG urls & sitemap.
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.example.co.uk",
@@ -52,14 +52,17 @@ export const site = {
 
   // schema.org type — e.g. "LocalBusiness", "ProfessionalService",
   // "WeddingService", "MusicGroup", "Person", "Organization".
-  schemaType: "LocalBusiness",
   priceRange: "", // e.g. "££" or "£450 - £750"
 
+  schemaType: "ProfessionalService",
+  // Five plain-language destinations (see brand doc). Everything lives on
+  // one scrolling page, so each link points at a section id.
   nav: [
-    { name: "Home", href: "/" },
-    { name: "Services", href: "/services" },
-    { name: "About", href: "/about" },
-    { name: "Contact", href: "/contact" },
+    { name: "Home", href: "/", id: "home" },
+    { name: "Our approach", href: "/#approach", id: "approach" },
+    { name: "What we help with", href: "/#help", id: "help" },
+    { name: "Who you'll work with", href: "/#about", id: "about" },
+    { name: "Get in touch", href: "/#contact", id: "contact" },
   ],
 };
 

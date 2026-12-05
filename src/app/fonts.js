@@ -1,21 +1,14 @@
 /*
  * Fonts are self-hosted by next/font — no layout shift, no Google request
- * from the browser. Each font exposes a CSS variable, wired up to
- * --font-sans / --font-serif in globals.css.
+ * from the browser. Each font exposes a CSS variable, wired up in
+ * globals.css.
  *
- * Swap these per project. For licensed fonts, drop the .woff2 in
- * /public/fonts and use localFont instead:
- *
- *   import localFont from "next/font/local";
- *
- *   export const display = localFont({
- *     src: "../../public/fonts/MyFont-Bold.woff2",
- *     variable: "--font-display",
- *     display: "swap",
- *     weight: "700",
- *   });
+ *  - Fraunces: soft serif for titles. Loaded as a variable font with its
+ *    SOFT / WONK / opsz axes so headings can be softened (and animated).
+ *  - Work Sans: plain, friendly sans for everything you have to read.
+ *  - Caveat: a hand-written note, used very sparingly.
  */
-import { Work_Sans, Fraunces } from "next/font/google";
+import { Work_Sans, Fraunces, Caveat } from "next/font/google";
 
 export const sans = Work_Sans({
   subsets: ["latin"],
@@ -27,4 +20,12 @@ export const display = Fraunces({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-display",
+  axes: ["SOFT", "WONK", "opsz"],
+  style: ["normal", "italic"],
+});
+
+export const hand = Caveat({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-hand",
 });

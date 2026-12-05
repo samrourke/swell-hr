@@ -1,0 +1,33 @@
+.badge {
+  width: clamp(7rem, 11vw, 10.5rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--moss);
+  color: var(--oat);
+}
+
+.badge svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.text {
+  fill: currentColor;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.mark {
+  fill: none;
+  stroke: var(--oat);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.markTide {
+  stroke: var(--clay);
+}

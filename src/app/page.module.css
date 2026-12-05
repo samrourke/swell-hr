@@ -1,22 +1,8 @@
-.hero {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding: var(--space-2xl) clamp(1rem, 4vw, 4rem);
-  text-align: center;
-}
-
-.title {
-  font-family: var(--font-display);
-}
-
-.description {
-  max-width: 40ch;
-}
-
-.imageWrapper {
-  width: min(400px, 80vw);
-  margin-top: var(--space-lg);
+/* Wavy divider closing the oat "sheet" before the bone page beneath */
+.dividerBand {
+  position: relative;
+  z-index: 2;
+  padding: var(--space-md) 0 var(--space-xl);
+  background: var(--oat);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
 }

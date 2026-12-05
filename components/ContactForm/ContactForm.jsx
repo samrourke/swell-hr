@@ -16,6 +16,7 @@ export default function ContactForm() {
     const data = {
       name: formData.get("name")?.trim(),
       email: formData.get("email")?.trim(),
+      organisation: formData.get("organisation")?.trim(),
       message: formData.get("message")?.trim(),
       company: formData.get("company")?.trim(),
     };
@@ -45,65 +46,53 @@ export default function ContactForm() {
     <form onSubmit={handleSubmit} className={styles.form}>
       <div className={styles.fieldGrid}>
         <div className={styles.field}>
-          <label htmlFor="name">Name</label>
-          <input
-            id="name"
-            name="name"
-            type="text"
-            autoComplete="name"
-            placeholder="Your name"
-            required
-          />
+          <label htmlFor="name">Your name</label>
+          <input id="name" name="name" type="text" autoComplete="name" required />
         </div>
 
         <div className={styles.field}>
           <label htmlFor="email">Email</label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            placeholder="you@example.com"
-            required
-          />
+          <input id="email" name="email" type="email" autoComplete="email" required />
         </div>
+      </div>
+
+      <div className={styles.field}>
+        <label htmlFor="organisation">
+          Organisation <span className={styles.optional}>(optional)</span>
+        </label>
+        <input id="organisation" name="organisation" type="text" autoComplete="organization" />
       </div>
 
       {/* Honeypot — hidden from people, filled in by bots */}
       <div className={styles.honeypot} aria-hidden="true">
         <label htmlFor="company">Company</label>
-        <input
-          id="company"
-          name="company"
-          type="text"
-          tabIndex={-1}
-          autoComplete="off"
-        />
+        <input id="company" name="company" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
       <div className={styles.field}>
-        <label htmlFor="message">Message</label>
+        <label htmlFor="message">What&apos;s on your mind?</label>
         <textarea
           id="message"
           name="message"
-          rows={6}
-          placeholder="Tell us a bit about your project..."
+          rows={5}
+          placeholder="A bit about your team and what you need a hand with…"
           required
         />
       </div>
 
       <button
         type="submit"
-        className={styles.submitButton}
+        className={`button ${styles.submit}`}
         disabled={status === "sending"}
+        data-magnetic
       >
-        {status === "sending" ? "Sending..." : "Send →"}
+        {status === "sending" ? "Sending…" : "Send it over"} <span className="arrow">→</span>
       </button>
 
       <div className={styles.formStatus} aria-live="polite">
-        {status === "success" && <p>Thanks — your message has been sent.</p>}
+        {status === "success" && <p>Thank you — I&apos;ll be in touch soon.</p>}
         {status === "error" && (
-          <p>Something went wrong. Please try again.</p>
+          <p>Something went wrong there. Please try again, or drop me an email.</p>
         )}
       </div>
     </form>

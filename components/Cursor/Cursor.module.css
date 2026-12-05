@@ -1,0 +1,15 @@
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 8000;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin: -0.35rem 0 0 -0.35rem;
+  border-radius: 50%;
+  background: rgb(111 125 95 / 0.9);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  mix-blend-mode: multiply;
+}

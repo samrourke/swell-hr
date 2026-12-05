@@ -11,7 +11,7 @@ import { site } from "@/src/config/site";
  */
 export async function POST(request) {
   try {
-    const { name, email, message, company } = await request.json();
+    const { name, email, organisation, message, company } = await request.json();
 
     // Honeypot — bots fill in the hidden "company" field.
     if (company) {
@@ -40,6 +40,9 @@ ${name}
 
 Email:
 ${email}
+
+Organisation:
+${organisation || "—"}
 
 Message:
 ${message}

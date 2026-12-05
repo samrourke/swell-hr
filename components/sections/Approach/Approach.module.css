@@ -1,0 +1,202 @@
+.approach {
+  position: relative;
+  z-index: 2;
+  padding: 0 var(--gutter) var(--section-y);
+  background: var(--oat);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+  max-width: 60rem;
+}
+
+.ellipsis {
+  color: var(--tide);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18vh;
+}
+
+.card {
+  position: sticky;
+  top: calc(5.5rem + var(--i) * 1.1rem);
+}
+
+.cardInner {
+  position: relative;
+  min-height: min(62vh, 34rem);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  padding: clamp(1.5rem, 3.5vw, 3.5rem);
+  background: var(--bone);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  transform-origin: 50% 0%;
+  overflow: hidden;
+}
+
+.cardInner::before {
+  /* soft organic wash of the card's colour */
+  content: "";
+  position: absolute;
+  width: 46rem;
+  aspect-ratio: 1;
+  right: -24rem;
+  bottom: -28rem;
+  border-radius: 44% 56% 61% 39% / 47% 41% 59% 53%;
+  background: var(--tone);
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: rgb(57 50 44 / 0.08);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cardTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--hairline);
+  font-size: var(--fs-small);
+  letter-spacing: 0.12em;
+}
+
+.num {
+  display: inline-grid;
+  place-items: center;
+  min-width: 3.2em;
+  padding: 0.45em 0.9em;
+  border-radius: var(--radius-pill);
+  background: var(--tone);
+  color: var(--oat);
+  font-weight: 500;
+}
+
+.ellipsisSmall {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  line-height: 0.5;
+  color: var(--tone);
+}
+
+.cardGrid {
+  position: relative;
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: var(--space-lg) var(--space-xl);
+}
+
+.cardHead {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-lg);
+}
+
+.cardHead h3 {
+  font-size: clamp(2rem, 1.2rem + 2.6vw, 4rem);
+  max-width: 13ch;
+}
+
+.art {
+  width: clamp(8rem, 13vw, 11rem);
+  color: var(--tone);
+}
+
+.art svg {
+  overflow: visible;
+}
+
+.art path,
+.art circle {
+  fill: none;
+  stroke: var(--charcoal);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.art [data-art-dot] {
+  fill: var(--tone);
+  stroke: none;
+}
+
+.art .fill {
+  fill: color-mix(in srgb, var(--tone) 45%, transparent);
+  stroke: none;
+}
+
+.art .faint {
+  stroke: var(--tone);
+  stroke-dasharray: none;
+}
+
+.cardBody {
+  align-self: end;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  color: var(--charcoal-soft);
+  max-width: 34rem;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: var(--space-sm);
+}
+
+.chips li {
+  padding: 0.55em 1em;
+  border-radius: var(--radius-pill);
+  background: var(--oat);
+  border: 1px solid var(--hairline);
+  font-size: var(--fs-small);
+  color: var(--charcoal);
+}
+
+@media (max-width: 800px) {
+  .cardGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    top: calc(4.75rem + var(--i) * 0.6rem);
+  }
+
+  .cardInner {
+    min-height: auto;
+  }
+
+  .art {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 5.5rem;
+    opacity: 0.85;
+  }
+
+  .cardHead h3 {
+    padding-right: 5.5rem;
+  }
+
+  .stack {
+    gap: 8vh;
+  }
+}

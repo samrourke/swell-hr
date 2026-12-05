@@ -5,11 +5,14 @@ import { site } from "@/src/config/site";
  * site.js — add anything else (blog posts, [slug] pages) below.
  */
 export default function sitemap() {
-  const pages = site.nav.map((link) => ({
-    url: new URL(link.href, site.url).href,
+  // Nav links can be in-page anchors ("/#help"), so list each path once.
+  const paths = [...new Set(site.nav.map((link) => link.href.split("#")[0]))];
+
+  const pages = paths.map((path) => ({
+    url: new URL(path, site.url).href,
     lastModified: new Date(),
     changeFrequency: "monthly",
-    priority: link.href === "/" ? 1 : 0.8,
+    priority: path === "/" ? 1 : 0.8,
   }));
 
   return [...pages];

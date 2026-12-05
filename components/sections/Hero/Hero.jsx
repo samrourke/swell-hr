@@ -1,0 +1,143 @@
+"use client";
+
+import { useRef } from "react";
+import { gsap, SplitText, useGSAP, MOTION_OK } from "@/src/lib/gsap";
+import Waves from "@/components/Waves/Waves";
+import Badge from "@/components/Badge/Badge";
+import AnchorLink from "@/components/AnchorLink/AnchorLink";
+import styles from "./Hero.module.css";
+
+const WORD = "Swell".split("");
+
+export default function Hero() {
+  const root = useRef(null);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+
+      mm.add(MOTION_OK, (ctx) => {
+        const q = gsap.utils.selector(root);
+        let cancelled = false;
+
+        // Hidden before first paint (useGSAP runs as a layout effect), then
+        // revealed by the intro once the fonts are in so lines split cleanly.
+        gsap.set(q("[data-inner], [data-cue]"), { autoAlpha: 0 });
+
+        // Built inside the matchMedia context so it's reverted on cleanup
+        // (and never doubled up by React strict mode).
+        document.fonts.ready.then(() => {
+          if (cancelled) return;
+          ctx.add(() => {
+          const split = SplitText.create(q("[data-headline]"), { type: "lines", mask: "lines" });
+
+          // Intro: letters swell up, waves sweep in, copy follows.
+          gsap
+            .timeline({ delay: 0.1 })
+            .set(q("[data-inner], [data-cue]"), { autoAlpha: 1 })
+            .from(q("[data-letter]"), {
+              yPercent: 115,
+              rotate: 6,
+              duration: 1.5,
+              ease: "expo.out",
+              stagger: 0.07,
+            })
+            .from(
+              q("[data-waves]"),
+              { clipPath: "inset(0 100% 0 0)", duration: 2.2, ease: "power2.inOut" },
+              0.25,
+            )
+            .from(split.lines, { yPercent: 110, stagger: 0.1, duration: 1.2, ease: "expo.out" }, 0.7)
+            .from(q("[data-badge]"), { scale: 0, rotate: -120, duration: 1.4, ease: "back.out(1.6)" }, 0.9)
+            .from(q("[data-intro]"), { y: 24, autoAlpha: 0, stagger: 0.08, duration: 1 }, 1);
+          });
+        });
+
+        // Scroll: the hero settles back as the next sheet slides over it.
+        gsap
+          .timeline({
+            scrollTrigger: {
+              trigger: root.current,
+              start: "top top",
+              end: "bottom top",
+              scrub: true,
+              pin: true,
+              pinSpacing: false,
+            },
+          })
+          .to(q("[data-settle]"), { scale: 0.92, yPercent: -6, autoAlpha: 0.35, ease: "none" }, 0)
+          .to(q("[data-word]"), { letterSpacing: "0.04em", ease: "none" }, 0);
+
+        return () => {
+          cancelled = true;
+        };
+      });
+    },
+    { scope: root },
+  );
+
+  return (
+    <section ref={root} id="home" className={styles.hero}>
+      <div className={styles.inner} data-settle>
+        <div className={styles.contents} data-inner>
+        <p className={`${styles.kicker} eyebrow`} data-intro>
+          HR &amp; Workplace Mediation · London
+        </p>
+
+        <div className={styles.wordWrap}>
+          <p className={styles.word} data-word aria-label="Swell">
+            {WORD.map((l, i) => (
+              <span key={i} className={styles.letterMask} aria-hidden="true">
+                <span className={styles.letter} data-letter>
+                  {l}
+                </span>
+              </span>
+            ))}
+          </p>
+
+          <div className={styles.badge} data-badge>
+            <Badge />
+          </div>
+        </div>
+
+        <div className={styles.waves} data-waves>
+          <Waves />
+        </div>
+
+        <div className={styles.bottom}>
+          <h1 className={styles.headline} data-headline>
+            Straightforward HR support, without the stress.
+          </h1>
+
+          <div className={styles.aside}>
+            <p data-intro>
+              Bespoke HR and mediation for charities, purpose-led organisations and
+              small businesses — shaped around what your team actually needs.
+            </p>
+            <div className={styles.actions} data-intro>
+              <AnchorLink
+                to="contact"
+                className="button"
+                data-magnetic>
+                Let&apos;s talk <span className="arrow">→</span>
+              </AnchorLink>
+              <AnchorLink
+                to="help"
+                className="button ghost">
+                What we help with
+              </AnchorLink>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+
+      <div className={styles.scrollCue} data-cue aria-hidden="true">
+        <span>Scroll</span>
+        <svg viewBox="0 0 12 40">
+          <path d="M6 1c-4 6 4 10 0 16s4 10 0 16M2 34l4 5 4-5" />
+        </svg>
+      </div>
+    </section>
+  );
+}

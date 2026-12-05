@@ -1,32 +1,42 @@
 /* ============================================================
-   GLOBALS.CSS  —  Base reset & design tokens
-   Override colours per project. Fonts are set in fonts.js and
-   come through as --font-body / --font-display.
+   GLOBALS.CSS  —  Base reset & Swell design tokens
+   Palette, type and shape all come from the brand direction doc:
+   warm neutrals, one grounding colour, soft corners, organic lines.
    ============================================================ */
 
 /* ── Design Tokens ────────────────────────────────────────── */
 :root {
-  /* Colours — override per project */
-  --background: #ECE6D9;
-  --foreground: #39322C;
-  --accent:     #C79A80;
-  --moss:       #6F7D5F;
-  --tide:       #6F9791;
+  /* Palette */
+  --bone:     #ECE6D9; /* base background            */
+  --oat:      #F6F1E7; /* panels & cards             */
+  --charcoal: #39322C; /* body text                  */
+  --moss:     #6F7D5F; /* primary accent — buttons   */
+  --tide:     #6F9791; /* secondary — highlights     */
+  --clay:     #C79A80; /* accent, used sparingly     */
+
+  --moss-deep: #5B6850;
+  --charcoal-soft: #5C534B;
+  --hairline: rgb(57 50 44 / 0.14);
+  --hairline-light: rgb(236 230 217 / 0.18);
+
+  /* Semantic */
+  --background: var(--bone);
+  --foreground: var(--charcoal);
+  --accent:     var(--moss);
 
   /* Typography */
-  --font-sans:    var(--font-body), Arial, Helvetica, sans-serif;
-  --font-serif:   var(--font-display), Georgia, serif;
-  --font-mono:    ui-monospace, 'Cascadia Code', monospace;
+  --font-sans:  var(--font-body), "Helvetica Neue", Arial, sans-serif;
+  --font-serif: var(--font-display), Georgia, serif;
+  --font-script: var(--font-hand), "Bradley Hand", cursive;
 
   /* Fluid type scale */
-  --fs-h1:    clamp(2.6rem,  1.6rem + 4vw,   6rem);
-  --fs-h2:    clamp(2.4rem,  1.4rem + 2.2vw, 3.2rem);
-  --fs-h3:    clamp(1.6rem,  1.2rem + 1vw,   2.2rem);
-  --fs-h4:    clamp(1.3rem,  1.05rem + 1vw,  2rem);
-  --fs-h5:    clamp(1.1rem,  1rem + 0.6vw,   1.6rem);
-  --fs-h6:    clamp(1rem,    0.9rem + 0.4vw, 1.3rem);
-  --fs-body:  clamp(1rem,    0.9rem + 0.3vw, 1.15rem);
-  --fs-small: clamp(0.8rem,  0.75rem + 0.2vw, 0.9rem);
+  --fs-mega:  clamp(5.5rem, 2rem + 19vw, 22rem);
+  --fs-h1:    clamp(2.6rem, 1.4rem + 4.6vw, 6.5rem);
+  --fs-h2:    clamp(2.2rem, 1.3rem + 3vw,   4.6rem);
+  --fs-h3:    clamp(1.5rem, 1.1rem + 1.2vw, 2.3rem);
+  --fs-lead:  clamp(1.4rem, 0.9rem + 2vw,   3rem);
+  --fs-body:  clamp(1rem,   0.94rem + 0.25vw, 1.15rem);
+  --fs-small: clamp(0.78rem, 0.74rem + 0.15vw, 0.88rem);
 
   /* Spacing */
   --space-xs:  0.25rem;
@@ -35,12 +45,20 @@
   --space-lg:  2rem;
   --space-xl:  4rem;
   --space-2xl: 8rem;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --section-y: clamp(6rem, 12vw, 11rem);
 
-  /* Transitions */
+  /* Shape */
+  --radius-sm: 0.75rem;
+  --radius-md: 1.25rem;
+  --radius-lg: 2rem;
+  --radius-pill: 999px;
+
+  /* Motion */
   --ease: cubic-bezier(0.4, 0, 0.2, 1);
-  --duration: 200ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration: 250ms;
 }
-
 
 
 /* ── Box Model ────────────────────────────────────────────── */
@@ -55,10 +73,9 @@
 
 /* ── Document ─────────────────────────────────────────────── */
 html {
-  color-scheme: light; /* add dark tokens before switching to 'light dark' */
-  scroll-behavior: smooth;
+  color-scheme: light;
   -webkit-text-size-adjust: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -70,36 +87,56 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing:  antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--tide);
+  color: var(--oat);
 }
 
 
 /* ── Typography ───────────────────────────────────────────── */
 h1, h2, h3, h4, h5, h6 {
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.01em;
-  margin-bottom: 0.5em;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-variation-settings: "SOFT" 100, "WONK" 0;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
 }
 
 h1 { font-size: var(--fs-h1); }
 h2 { font-size: var(--fs-h2); }
 h3 { font-size: var(--fs-h3); }
-h4 { font-size: var(--fs-h4); }
-h5 { font-size: var(--fs-h5); }
-h6 { font-size: var(--fs-h6); }
 
 p {
-  font-size: var(--fs-body);
   line-height: 1.7;
-  margin-bottom: 1em;
 }
-p:last-child { margin-bottom: 0; }
 
 strong { font-weight: 600; }
 em     { font-style: italic; }
 
 small { font-size: var(--fs-small); }
+
+/* Small uppercase label above headings */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--moss);
+}
+.eyebrow::before {
+  content: "";
+  width: 1.6em;
+  height: 0.55em;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 8'%3E%3Cpath d='M1 5c3-4 5-4 8 0s5 4 8 0 4-3 6-1' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 8'%3E%3Cpath d='M1 5c3-4 5-4 8 0s5 4 8 0 4-3 6-1' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
 
 
 /* ── Links ────────────────────────────────────────────────── */
@@ -107,7 +144,6 @@ a {
   color: inherit;
   text-decoration: none;
 }
-a:hover { text-decoration: none; }
 
 
 /* ── Lists ────────────────────────────────────────────────── */
@@ -144,16 +180,89 @@ textarea {
 }
 
 
+/* ── Buttons ──────────────────────────────────────────────── */
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75em;
+  padding: 1.05em 1.8em;
+  border-radius: var(--radius-pill);
+  background: var(--moss);
+  color: var(--oat);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color var(--duration) var(--ease);
+}
+.button::before {
+  /* fill that swells up from below on hover */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--charcoal);
+  border-radius: 50% 50% 0 0 / 30% 30% 0 0;
+  transform: translateY(105%);
+  transition: transform 500ms var(--ease-out), border-radius 500ms var(--ease-out);
+}
+.button:hover::before,
+.button:focus-visible::before {
+  transform: translateY(0);
+  border-radius: 0;
+}
+.button .arrow {
+  display: inline-block;
+  transition: transform 400ms var(--ease-out);
+}
+.button:hover .arrow { transform: translateX(0.25em) rotate(-8deg); }
+
+.button.ghost {
+  background: transparent;
+  color: var(--charcoal);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+.button.ghost:hover { color: var(--oat); }
+
+.button.light {
+  background: var(--oat);
+  color: var(--charcoal);
+}
+.button.light::before { background: var(--clay); }
+
+
 /* ── Misc ─────────────────────────────────────────────────── */
-hr {
-  border: none;
-  border-top: 1px solid currentColor;
-  opacity: 0.15;
+:focus-visible {
+  outline: 2px solid var(--tide);
+  outline-offset: 3px;
 }
 
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
+/* Split text helpers: SplitText line masks */
+.line-mask {
+  overflow: clip;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+
+/* ── Grain — a quiet analogue texture over everything ─────── */
+.grain {
+  position: fixed;
+  inset: -50%;
+  z-index: 9000;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.22 0 0 0 0 0.19 0 0 0 0 0.17 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 0.9s steps(4) infinite;
+}
+@keyframes grain {
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(-3%, 2%); }
+  50%  { transform: translate(2%, -3%); }
+  75%  { transform: translate(-2%, -1%); }
+  100% { transform: translate(0, 0); }
 }
 
 
@@ -162,8 +271,9 @@ hr {
   position: fixed;
   top: var(--space-md);
   left: var(--space-md);
-  z-index: 2000;
+  z-index: 9500;
   padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-pill);
   background: var(--foreground);
   color: var(--background);
   transform: translateY(-200%);
@@ -180,7 +290,9 @@ hr {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  .grain { animation: none; }
+  .button::before,
+  .button .arrow { transition: none; }
 }
 
 
@@ -197,7 +309,7 @@ html.lenis, html.lenis body { height: auto; }
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: var(--space-md);
+  gap: var(--space-lg);
   padding: var(--space-2xl) var(--space-md);
   text-align: center;
 }

@@ -3,37 +3,108 @@
   top: 0;
   left: 0;
   width: 100%;
+  z-index: 100;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 2rem 4rem;
-  z-index: 100;
-  background-color: var(--foreground);
-  color: var(--background);
+  padding: 1.25rem var(--gutter);
+  pointer-events: none;
+}
+
+.nav > * {
+  pointer-events: auto;
 }
 
 .brand {
-  font-family: var(--font-display);
-  font-size: clamp(1.1rem, 1.4vw, 1.6rem);
-  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 1.1rem 0.6rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background: rgb(246 241 231 / 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+  line-height: 1;
+  letter-spacing: -0.02em;
 }
 
-.navList {
+.mark {
+  width: 1.7rem;
+  fill: none;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  overflow: visible;
+}
+
+.mark path:first-child { stroke: var(--moss); }
+.mark path:last-child  { stroke: var(--tide); }
+
+.brand:hover .mark path {
+  animation: ripple 1.2s var(--ease) infinite;
+}
+.brand:hover .mark path:last-child { animation-delay: 0.15s; }
+
+@keyframes ripple {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-3px); }
+}
+
+.right {
   display: flex;
-  gap: 2rem;
-  list-style: none;
-  font-weight: 500;
-  font-size: clamp(1rem, 1.2vw, 1.5rem);
-  text-transform: uppercase;
+  align-items: center;
+  gap: 0.5rem;
 }
 
-.navItem a {
-  transition: color var(--duration) var(--ease);
+.pill {
+  position: relative;
+  display: flex;
+  padding: 0.3rem;
+  border-radius: var(--radius-pill);
+  background: rgb(246 241 231 / 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: inset 0 0 0 1px var(--hairline);
 }
 
-.navItem a:hover,
-.active a {
-  color: var(--accent);
+.pill a {
+  position: relative;
+  z-index: 1;
+  display: block;
+  padding: 0.6rem 1.05rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.92rem;
+  line-height: 1;
+  white-space: nowrap;
+  transition: color 400ms var(--ease);
+}
+
+.pill a:hover {
+  color: var(--moss);
+}
+
+.pill a.current {
+  color: var(--oat);
+}
+
+.blob {
+  position: absolute;
+  top: 0.3rem;
+  bottom: 0.3rem;
+  left: 0;
+  width: 0;
+  border-radius: var(--radius-pill);
+  background: var(--moss);
+  opacity: 0;
+  visibility: hidden;
+}
+
+.right :global(.button) {
+  padding: 0.95em 1.5em;
+  font-size: 0.92rem;
 }
 
 @media (max-width: 1024px) {

@@ -1,30 +1,33 @@
-import Image from "next/image";
+import Hero from "@/components/sections/Hero/Hero";
+import Statement from "@/components/sections/Statement/Statement";
+import Approach from "@/components/sections/Approach/Approach";
+import Services from "@/components/sections/Services/Services";
+import About from "@/components/sections/About/About";
+import Testimonials from "@/components/sections/Testimonials/Testimonials";
+import Contact from "@/components/sections/Contact/Contact";
+import Marquee from "@/components/Marquee/Marquee";
+import WaveDivider from "@/components/WaveDivider/WaveDivider";
 
-import { site } from "@/src/config/site";
 import styles from "./page.module.css";
 
-import heroImg from "@/public/World.png";
-
 /*
- * The home page uses the default title/description from layout.js.
- * Keep exactly one <h1> per page, and make it say what the business
- * does — it's one of the strongest on-page SEO signals.
+ * One scrolling page, five plain-language destinations:
+ * Home → Our approach → What we help with → Who you'll work with → Get in touch
  */
 export default function Home() {
   return (
-    <section className={styles.hero}>
-      <h1 className={styles.title}>{site.name}</h1>
-      <p className={styles.description}>{site.description}</p>
-
-      <div className={styles.imageWrapper}>
-        <Image
-          src={heroImg}
-          alt="Describe the image for search engines and screen readers"
-          sizes="(max-width: 768px) 80vw, 400px"
-          placeholder="blur"
-          priority
-        />
+    <>
+      <Hero />
+      <Statement />
+      <Approach />
+      <div className={styles.dividerBand}>
+        <WaveDivider />
       </div>
-    </section>
+      <Services />
+      <About />
+      <Testimonials />
+      <Marquee />
+      <Contact />
+    </>
   );
 }
