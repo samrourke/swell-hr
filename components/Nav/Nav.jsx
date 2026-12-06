@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { gsap, ScrollTrigger, useGSAP, MOTION_OK } from "@/src/lib/gsap";
+import { gsap, ScrollTrigger, useGSAP } from "@/src/lib/gsap";
 import { site } from "@/src/config/site";
 import AnchorLink from "@/components/AnchorLink/AnchorLink";
 import styles from "./Nav.module.css";
@@ -9,7 +9,7 @@ import styles from "./Nav.module.css";
 /*
  * Desktop navigation: a brand pill on the left and a soft pill of plain
  * language links on the right. A moss "blob" glides to whichever section
- * you're in, and the whole bar tucks away on scroll down.
+ * you're in.
  */
 const LINKS = site.nav.filter((l) => l.id !== "home" && l.id !== "contact");
 const CONTACT = site.nav.find((l) => l.id === "contact");
@@ -42,21 +42,6 @@ export default function Nav() {
         }),
       );
 
-      // Hide on scroll down, show on scroll up.
-      const mm = gsap.matchMedia();
-      mm.add(MOTION_OK, () => {
-        const show = gsap
-          .from(root.current, { yPercent: -160, paused: true, duration: 0.5, ease: "power3.out" })
-          .progress(1);
-
-        ScrollTrigger.create({
-          start: "top top-=200",
-          end: "max",
-          onUpdate: (self) => (self.direction === -1 ? show.play() : show.reverse()),
-          onLeaveBack: () => show.play(),
-        });
-      });
-
       return () => triggers.forEach((t) => t.kill());
     },
     { scope: root },
@@ -88,10 +73,6 @@ export default function Nav() {
   return (
     <nav ref={root} className={styles.nav} aria-label="Main navigation">
       <AnchorLink to="home" className={styles.brand} data-nav-item>
-        <svg viewBox="0 0 40 20" aria-hidden="true" className={styles.mark}>
-          <path d="M2 8c5-6 9-6 13 0s9 6 13 0 7-5 10-2" />
-          <path d="M2 15c5-6 9-6 13 0s9 6 13 0 7-5 10-2" />
-        </svg>
         Swell
       </AnchorLink>
 
@@ -112,7 +93,12 @@ export default function Nav() {
           ))}
         </ul>
 
-        <AnchorLink to={CONTACT.id} className="button" data-nav-item data-magnetic>
+        <AnchorLink
+          to={CONTACT.id}
+          className="button"
+          data-nav-item
+          data-magnetic
+        >
           Let&apos;s talk
         </AnchorLink>
       </div>

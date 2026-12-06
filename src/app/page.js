@@ -5,7 +5,6 @@ import Services from "@/components/sections/Services/Services";
 import About from "@/components/sections/About/About";
 import Testimonials from "@/components/sections/Testimonials/Testimonials";
 import Contact from "@/components/sections/Contact/Contact";
-import Marquee from "@/components/Marquee/Marquee";
 import WaveDivider from "@/components/WaveDivider/WaveDivider";
 
 import styles from "./page.module.css";
@@ -26,7 +25,6 @@ export default function Home() {
       <Services />
       <About />
       <Testimonials />
-      <Marquee />
       <Contact />
     </>
   );

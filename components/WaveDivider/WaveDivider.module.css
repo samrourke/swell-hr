@@ -1,18 +1,18 @@
 .divider {
   width: min(42rem, 80%);
   margin-inline: auto;
-  height: 2.6rem;
 }
 
+/* Scales in proportion (no non-scaling-stroke / stretched viewBox) so the
+   stroke length DrawSVG measures matches what's drawn on screen. */
 .divider svg {
   width: 100%;
-  height: 100%;
+  height: auto;
   overflow: visible;
 }
 
 .divider path {
   fill: none;
-  stroke-width: 3.5px;
+  stroke-width: 3.2;
   stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
 }

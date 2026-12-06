@@ -25,26 +25,23 @@
   will-change: opacity;
 }
 
-.pill {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.9em;
-  height: 0.9em;
-  border-radius: var(--radius-pill);
+.highlight {
+  position: relative;
+  display: inline-block;
+
+  color: var(--charcoal);
+}
+
+.highlight::after {
+  content: "";
+  position: absolute;
+  left: -2.5%;
+  bottom: -10%;
+  width: 105%;
+  height: 100%; /* full size; it's hidden by the scale below */
   background: var(--tide);
-  vertical-align: 0.05em;
-}
-
-.pillClay {
-  background: var(--clay);
-}
-
-.pill svg {
-  width: 62%;
-  fill: none;
-  stroke: var(--oat);
-  stroke-width: 2.4;
-  stroke-linecap: round;
-  overflow: visible;
+  border-radius: var(--radius-sm);
+  z-index: -1;
+  transform: scaleY(var(--fill));
+  transform-origin: 50% 100%; /* grows up from the bottom */
 }

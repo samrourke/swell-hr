@@ -49,12 +49,16 @@ export default function Testimonials() {
   const root = useRef(null);
   const [index, setIndex] = useState(0);
   const busy = useRef(false);
+  // Direction of the last change (1 / -1). 0 means "nothing to animate in",
+  // e.g. on first render or with reduced motion.
+  const dirRef = useRef(0);
 
   const { contextSafe } = useGSAP({ scope: root });
 
-  const go = (dir) => contextSafe(() => animateTo(dir))();
+  const go = (dir) => contextSafe(() => animateOut(dir))();
 
-  function animateTo(dir) {
+  // Step 1: the current quote leaves, then React swaps in the next one.
+  function animateOut(dir) {
     if (busy.current) return;
     const nextIndex = (index + dir + QUOTES.length) % QUOTES.length;
     const reduce = !window.matchMedia(MOTION_OK).matches;
@@ -66,37 +70,81 @@ export default function Testimonials() {
 
     busy.current = true;
     const q = gsap.utils.selector(root);
-    const split = SplitText.create(q("[data-pull]"), { type: "lines", mask: "lines" });
+    const split = SplitText.create(q("[data-pull]"), {
+      type: "lines",
+      mask: "lines",
+    });
 
     gsap
       .timeline({
         onComplete: () => {
           split.revert();
+          dirRef.current = dir;
           setIndex(nextIndex);
-          // Animate the new quote in after React renders it.
-          requestAnimationFrame(() => {
-            const inSplit = SplitText.create(q("[data-pull]"), { type: "lines", mask: "lines" });
-            gsap
-              .timeline({
-                onComplete: () => {
-                  inSplit.revert();
-                  busy.current = false;
-                },
-              })
-              .from(inSplit.lines, { yPercent: 110 * dir, stagger: 0.07, duration: 0.9, ease: "expo.out" })
-              .from(q("[data-body], [data-cite]"), { y: 20, autoAlpha: 0, stagger: 0.06, duration: 0.7 }, 0.1)
-              .fromTo(q("[data-blob]"), { rotate: -40 * dir, scale: 0.8 }, { rotate: 0, scale: 1, duration: 1.2, ease: "elastic.out(1, 0.6)" }, 0);
-          });
         },
       })
-      .to(split.lines, { yPercent: -110 * dir, stagger: 0.05, duration: 0.5, ease: "power3.in" })
-      .to(q("[data-body], [data-cite]"), { y: -14, autoAlpha: 0, duration: 0.4, ease: "power2.in" }, 0);
+      .to(split.lines, {
+        yPercent: -110 * dir,
+        stagger: 0.05,
+        duration: 0.5,
+        ease: "power3.in",
+      })
+      .to(
+        q("[data-body], [data-cite]"),
+        { y: -14, autoAlpha: 0, duration: 0.4, ease: "power2.in" },
+        0,
+      );
   }
+
+  // Step 2: runs after React has rendered the new quote (layout effect, so
+  // before paint) and brings it in.
+  useGSAP(
+    () => {
+      const dir = dirRef.current;
+      if (!dir) return;
+      dirRef.current = 0;
+
+      const q = gsap.utils.selector(root);
+      q("[data-body]")[0].scrollTop = 0; // long stories start at the top
+
+      const split = SplitText.create(q("[data-pull]"), {
+        type: "lines",
+        mask: "lines",
+      });
+
+      gsap
+        .timeline({
+          onComplete: () => {
+            split.revert();
+            busy.current = false;
+          },
+        })
+        .from(split.lines, {
+          yPercent: 110 * dir,
+          stagger: 0.07,
+          duration: 0.9,
+          ease: "expo.out",
+        })
+        // fromTo, not from: the step above left these at autoAlpha 0, and a
+        // .from() would animate from 0 back to that same 0.
+        .fromTo(
+          q("[data-body], [data-cite]"),
+          { y: 20, autoAlpha: 0 },
+          { y: 0, autoAlpha: 1, stagger: 0.06, duration: 0.7 },
+          0.1,
+        );
+    },
+    { dependencies: [index], scope: root },
+  );
 
   const quote = QUOTES[index];
 
   return (
-    <section ref={root} className={styles.testimonials} aria-labelledby="kind-words">
+    <section
+      ref={root}
+      className={styles.testimonials}
+      aria-labelledby="kind-words"
+    >
       <header className={styles.header}>
         <p className="eyebrow" data-fade>
           What people say
@@ -108,9 +156,6 @@ export default function Testimonials() {
 
       <div className={styles.stage} aria-live="polite">
         <div className={styles.left}>
-          <span className={styles.blob} data-blob aria-hidden="true">
-            “
-          </span>
           <blockquote className={styles.pull} data-pull key={`p${index}`}>
             {quote.pull}
           </blockquote>
@@ -128,13 +173,25 @@ export default function Testimonials() {
       </div>
 
       <div className={styles.controls}>
-        <button type="button" className={styles.ctrl} onClick={() => go(-1)} aria-label="Previous testimonial" data-magnetic>
+        <button
+          type="button"
+          className={styles.ctrl}
+          onClick={() => go(-1)}
+          aria-label="Previous testimonial"
+          data-magnetic
+        >
           ←
         </button>
         <span className={styles.count}>
           {index + 1} <span>/</span> {QUOTES.length}
         </span>
-        <button type="button" className={styles.ctrl} onClick={() => go(1)} aria-label="Next testimonial" data-magnetic>
+        <button
+          type="button"
+          className={styles.ctrl}
+          onClick={() => go(1)}
+          aria-label="Next testimonial"
+          data-magnetic
+        >
           →
         </button>
       </div>

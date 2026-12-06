@@ -56,7 +56,7 @@ export default function ScrollAnimations() {
         gsap.utils.toArray("[data-draw]").forEach((path) => {
           gsap.fromTo(
             path,
-            { drawSVG: "50% 50%" },
+            { drawSVG: "0% 0%" }, // start as a point at the left end, draw rightwards
             {
               drawSVG: "0% 100%",
               ease: "none",

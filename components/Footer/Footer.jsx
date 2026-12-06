@@ -3,7 +3,6 @@
 import { useRef } from "react";
 import { gsap, useGSAP, MOTION_OK } from "@/src/lib/gsap";
 import { site, socialLinks } from "@/src/config/site";
-import Waves from "@/components/Waves/Waves";
 import AnchorLink from "@/components/AnchorLink/AnchorLink";
 import styles from "./Footer.module.css";
 
@@ -19,7 +18,12 @@ export default function Footer() {
         gsap.from(root.current.querySelector("[data-footer-inner]"), {
           yPercent: -35,
           ease: "none",
-          scrollTrigger: { trigger: root.current, start: "top bottom", end: "bottom bottom", scrub: true },
+          scrollTrigger: {
+            trigger: root.current,
+            start: "top bottom",
+            end: "bottom bottom",
+            scrub: true,
+          },
         });
 
         gsap.from(root.current.querySelectorAll("[data-flet]"), {
@@ -42,10 +46,7 @@ export default function Footer() {
         <div className={styles.top}>
           <div className={styles.cta}>
             <p className={styles.ctaTitle}>Got a people question?</p>
-            <AnchorLink
-              to="contact"
-              className="button light"
-              data-magnetic>
+            <AnchorLink to="contact" className="button light" data-magnetic>
               Let&apos;s talk <span className="arrow">→</span>
             </AnchorLink>
           </div>
@@ -80,11 +81,6 @@ export default function Footer() {
             </ul>
           </div>
         </div>
-
-        <div className={styles.waves}>
-          <Waves intensity={0.8} swellOnScroll={false} />
-        </div>
-
         <p className={styles.mega} aria-hidden="true">
           {"Swell".split("").map((l, i) => (
             <span key={i} className={styles.mask}>

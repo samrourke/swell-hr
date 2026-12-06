@@ -19,14 +19,6 @@
   display: contents;
 }
 
-.kicker {
-  margin-bottom: clamp(0.5rem, 2vh, 1.5rem);
-}
-
-.wordWrap {
-  position: relative;
-}
-
 .word {
   display: flex;
   font-family: var(--font-serif);
@@ -40,25 +32,67 @@
 
 .letterMask {
   display: inline-block;
-  overflow: clip;
-  padding: 0.04em 0.02em 0.12em;
-  margin-bottom: -0.12em;
+  overflow-x: visible;
+  overflow-y: clip;
 }
-
 .letter {
   display: inline-block;
   transform-origin: 0% 100%;
 }
 
-.badge {
-  position: absolute;
-  right: 0;
-  top: 50%;
-  translate: 0 -55%;
+/* ── Photo / logo placeholder ──────────────────────────
+   Sits beside the wordmark on desktop and stacks above it on
+   mobile. Sized off the viewport height as well as the width so
+   the hero still fits on short laptop screens. */
+.wordWrap {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: end;
+  gap: var(--space-lg);
 }
 
-.waves {
-  margin: clamp(-2.6rem, -2.5vw, -1rem) calc(var(--gutter) * -1) 0;
+.media {
+  --media-ratio: 4 / 4.4;
+  justify-self: end;
+  width: min(22rem, 24vw, 40svh);
+  margin-right: clamp(0rem, 4vw, 5rem);
+  padding: 0.75rem;
+  background: var(--oat);
+  border-radius: var(--radius-md);
+  rotate: 3deg;
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.6) inset,
+    0 30px 60px -24px rgb(57 50 44 / 0.45);
+}
+
+.mediaFrame {
+  position: relative;
+  aspect-ratio: var(--media-ratio);
+  border-radius: calc(var(--radius-md) - 0.35rem);
+  overflow: hidden;
+}
+
+.mediaImg {
+  object-fit: cover;
+}
+
+.placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 1rem;
+  background:
+    radial-gradient(60% 50% at 30% 30%, rgb(246 241 231 / 0.35), transparent 70%),
+    radial-gradient(80% 70% at 80% 90%, var(--clay), transparent 70%),
+    linear-gradient(160deg, var(--tide), var(--moss));
+  color: var(--oat);
+}
+
+.placeholder span {
+  font-family: var(--font-serif);
+  font-size: clamp(1.05rem, 0.9rem + 0.5vw, 1.4rem);
+  line-height: 1.1;
 }
 
 .bottom {
@@ -69,9 +103,17 @@
   margin-top: clamp(1rem, 3vh, 2.5rem);
 }
 
+.highlight {
+  position: relative;
+  display: inline-block;
+  color: var(--moss-deep);
+}
+
 .headline {
   font-size: clamp(2.1rem, 1.2rem + 3vw, 4.6rem);
   max-width: 14ch;
+  /* Room for descenders inside SplitText's line masks */
+  padding-bottom: 0.05em;
 }
 
 .aside {
@@ -127,19 +169,16 @@
     grid-template-columns: 1fr;
   }
 
-  .badge {
-    top: auto;
-    bottom: 92%;
-    translate: 0 0;
+  /* Stack: photo/logo first (top right), wordmark beneath it */
+  .wordWrap {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
   }
 
-  .badge > * {
-    width: clamp(5.5rem, 22vw, 8rem);
-  }
-
-  .kicker {
-    max-width: 62%;
-    line-height: 1.5;
+  .media {
+    order: -1;
+    width: min(15rem, 56vw, 30svh);
+    margin-right: 0.25rem;
   }
 }
 

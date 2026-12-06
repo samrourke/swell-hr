@@ -64,16 +64,11 @@
   background-size: 100% 1px;
 }
 
-.waves {
-  margin: var(--space-xl) calc(var(--gutter) * -1) 0;
-  opacity: 0.9;
-}
-
 .mega {
   display: flex;
   justify-content: center;
   font-family: var(--font-serif);
-  font-size: clamp(6rem, 40vw, 42rem);
+  font-size: clamp(6rem, 25vw, 36rem);
   font-weight: 300;
   font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
   line-height: 0.78;
@@ -84,10 +79,9 @@
 
 .mask {
   display: inline-block;
-  overflow: clip;
-  padding-bottom: 0.1em;
+  overflow-x: visible;
+  overflow-y: clip;
 }
-
 .mask span {
   display: inline-block;
 }

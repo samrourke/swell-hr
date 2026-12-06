@@ -32,27 +32,6 @@
   letter-spacing: -0.02em;
 }
 
-.mark {
-  width: 1.7rem;
-  fill: none;
-  stroke-width: 2.4;
-  stroke-linecap: round;
-  overflow: visible;
-}
-
-.mark path:first-child { stroke: var(--moss); }
-.mark path:last-child  { stroke: var(--tide); }
-
-.brand:hover .mark path {
-  animation: ripple 1.2s var(--ease) infinite;
-}
-.brand:hover .mark path:last-child { animation-delay: 0.15s; }
-
-@keyframes ripple {
-  0%, 100% { transform: translateX(0); }
-  50% { transform: translateX(-3px); }
-}
-
 .right {
   display: flex;
   align-items: center;
@@ -83,7 +62,7 @@
 }
 
 .pill a:hover {
-  color: var(--moss);
+  color: var(--clay);
 }
 
 .pill a.current {
@@ -97,7 +76,7 @@
   left: 0;
   width: 0;
   border-radius: var(--radius-pill);
-  background: var(--moss);
+  background: var(--clay);
   opacity: 0;
   visibility: hidden;
 }

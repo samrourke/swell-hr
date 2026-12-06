@@ -7,8 +7,7 @@ import styles from "./Waves.module.css";
 
 /*
  * Three living lines — moss, tide and clay — taken straight from the
- * cover of the brand doc. They drift continuously and "swell" (grow in
- * amplitude) as the page scrolls. Paused while off screen.
+ * cover of the brand doc. They drift continuously, paused while off screen.
  */
 const LINES = [
   { color: "var(--clay)", amp: 10, freq: 2.1, speed: 0.35, offset: 0, y: 0 },
@@ -19,13 +18,12 @@ const LINES = [
 const W = 1440;
 const H = 120;
 
-export default function Waves({ className = "", swellOnScroll = true, intensity = 1 }) {
+export default function Waves({ className = "", intensity = 1 }) {
   const root = useRef(null);
 
   useGSAP(
     () => {
       const paths = gsap.utils.toArray("path", root.current);
-      const state = { swell: 1, time: 0 };
 
       const draw = (t) =>
         paths.forEach((path, i) => {
@@ -35,7 +33,7 @@ export default function Waves({ className = "", swellOnScroll = true, intensity 
             wavePath({
               width: W,
               height: H,
-              amp: l.amp * intensity * state.swell,
+              amp: l.amp * intensity,
               freq: l.freq,
               phase: t * l.speed + l.offset,
             }),
@@ -62,19 +60,6 @@ export default function Waves({ className = "", swellOnScroll = true, intensity 
           },
         });
 
-        if (swellOnScroll) {
-          gsap.to(state, {
-            swell: 2.6,
-            ease: "none",
-            scrollTrigger: {
-              trigger: root.current,
-              start: "top 70%",
-              end: "bottom top",
-              scrub: true,
-            },
-          });
-        }
-
         return () => {
           gsap.ticker.remove(tick);
           st.kill();
@@ -85,7 +70,11 @@ export default function Waves({ className = "", swellOnScroll = true, intensity 
   );
 
   return (
-    <div ref={root} className={`${styles.waves} ${className}`} aria-hidden="true">
+    <div
+      ref={root}
+      className={`${styles.waves} ${className}`}
+      aria-hidden="true"
+    >
       <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none">
         {LINES.map((l) => (
           <path key={l.color} stroke={l.color} />

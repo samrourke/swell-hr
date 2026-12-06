@@ -6,23 +6,8 @@ import styles from "./About.module.css";
 
 /*
  * Who you'll work with — Laurie. A dark sheet slides up over the page,
- * with an "ID card" that tilts toward the cursor and floats as you scroll,
- * then the four things that matter, each rising into place.
+ * with an "ID card" that tilts toward the cursor and floats as you scroll.
  */
-const VALUES = [
-  { title: "Accountability" },
-  { title: "Being proud of my work", note: "and of the companies I work for" },
-  { title: "Humour & emotional intelligence", note: "brought to work, every day" },
-  { title: "Inclusivity & purpose", note: "invested in positive change" },
-];
-
-const CARD_ROWS = [
-  ["Based in", "London"],
-  ["Qualified", "CIPD · Accredited mediator · MHFA"],
-  ["Works with", "Charities, purpose-led orgs & SMEs"],
-  ["Known for", "Common sense over pedantry"],
-];
-
 export default function About() {
   const root = useRef(null);
 
@@ -47,20 +32,24 @@ export default function About() {
         gsap.to(q("[data-float]"), {
           yPercent: -14,
           ease: "none",
-          scrollTrigger: { trigger: root.current, start: "top bottom", end: "bottom top", scrub: true },
-        });
-
-        gsap.from(q("[data-note]"), {
-          drawSVG: "0%",
-          duration: 1.2,
-          ease: "power2.inOut",
-          scrollTrigger: { trigger: card, start: "top 60%" },
+          scrollTrigger: {
+            trigger: root.current,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: true,
+          },
         });
 
         // Tilt toward the pointer (desktop only).
         if (window.matchMedia("(hover: hover)").matches) {
-          const rx = gsap.quickTo(card, "rotationX", { duration: 0.8, ease: "power3" });
-          const ry = gsap.quickTo(card, "rotationY", { duration: 0.8, ease: "power3" });
+          const rx = gsap.quickTo(card, "rotationX", {
+            duration: 0.8,
+            ease: "power3",
+          });
+          const ry = gsap.quickTo(card, "rotationY", {
+            duration: 0.8,
+            ease: "power3",
+          });
           const area = q("[data-tilt-area]")[0];
 
           const move = (e) => {
@@ -85,15 +74,6 @@ export default function About() {
         }
         return undefined;
       });
-
-      mm.add(MOTION_OK, () => {
-        q("[data-value]").forEach((row) => {
-          gsap
-            .timeline({ scrollTrigger: { trigger: row, start: "top 88%" } })
-            .from(row.querySelector("[data-value-line]"), { scaleX: 0, transformOrigin: "0 50%", duration: 1.2, ease: "power3.inOut" })
-            .from(row.querySelectorAll("[data-value-text]"), { yPercent: 110, stagger: 0.08, duration: 1.1, ease: "expo.out" }, 0.15);
-        });
-      });
     },
     { scope: root },
   );
@@ -111,23 +91,26 @@ export default function About() {
 
           <div className={styles.bio}>
             <p className={styles.bioLead} data-fade>
-              I&apos;ve spent over 20 years helping charities, purpose-led organisations
-              and SMEs build practical, compliant and people-centred HR.
+              I&apos;ve spent over 20 years helping charities, purpose-led
+              organisations and SMEs build practical, compliant and
+              people-centred HR.
             </p>
             <p data-fade>
-              I&apos;m a true generalist, with a wealth of knowledge and skills — and a
-              range of war stories that have taught me more than any book or trainer
-              ever has.
+              I&apos;m a true generalist, with a wealth of knowledge and skills
+              and a range of war stories that have taught me more than any book
+              or trainer ever has.
             </p>
             <p data-fade>
-              I specialise in working with small charities and resource-constrained
-              teams, designing simple, scalable HR that strengthens performance,
-              improves staff wellbeing and keeps you legally compliant.
+              I specialise in working with small charities and
+              resource-constrained teams, designing simple, scalable HR that
+              strengthens performance, improves staff wellbeing and keeps you
+              legally compliant.
             </p>
             <p data-fade>
-              I believe empowering managers to lead confidently, and with emotional
-              intelligence, is the key to a high-performing culture — and I love
-              building positive, constructive relationships with people at every level.
+              I believe that empowering managers to lead confidently and with
+              emotional intelligence is the key to a high performing culture and
+              I enjoy building positive, constructive relationships with key
+              stakeholders of all levels and backgrounds.
             </p>
           </div>
         </div>
@@ -139,67 +122,13 @@ export default function About() {
                 {/* Replace with a natural photo of Laurie — real, not stock. */}
                 <div className={styles.photoPlaceholder}>
                   <span>Photo of Laurie</span>
-                  <small>natural light · candid · not stock</small>
                 </div>
-                <svg className={styles.note} viewBox="0 0 80 70" aria-hidden="true">
-                  <path data-note d="M8 6c26 0 48 14 56 50" />
-                  <path data-note d="M54 46l10 12 6-14" />
-                </svg>
-                <span className={styles.hand} aria-hidden="true">
-                  20 yrs of HR
-                  <br />+ a few war stories
-                </span>
               </div>
-
-              <figcaption className={styles.details}>
-                <div className={styles.nameRow}>
-                  <span className={styles.label}>Name</span>
-                  <span className={styles.name}>Laurie</span>
-                  <span className={styles.role}>Founder</span>
-                </div>
-                <dl>
-                  {CARD_ROWS.map(([k, v]) => (
-                    <div key={k} className={styles.row}>
-                      <dt className={styles.label}>{k}</dt>
-                      <dd>{v}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </figcaption>
             </figure>
           </div>
         </div>
       </div>
 
-      <div className={styles.values}>
-        <p className={`eyebrow ${styles.eyebrow}`} data-fade>
-          Things that are important to me
-        </p>
-        <ul>
-          {VALUES.map((v, i) => (
-            <li key={v.title} className={styles.value} data-value>
-              <span className={styles.valueLine} data-value-line aria-hidden="true" />
-              <span className={styles.valueNum}>
-                <span className={styles.mask}>
-                  <span data-value-text>0{i + 1}</span>
-                </span>
-              </span>
-              <span className={styles.valueTitle}>
-                <span className={styles.mask}>
-                  <span data-value-text>{v.title}</span>
-                </span>
-              </span>
-              {v.note && (
-                <span className={styles.valueNote}>
-                  <span className={styles.mask}>
-                    <span data-value-text>{v.note}</span>
-                  </span>
-                </span>
-              )}
-            </li>
-          ))}
-        </ul>
-      </div>
     </section>
   );
 }

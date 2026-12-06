@@ -14,7 +14,7 @@
   --tide:     #6F9791; /* secondary — highlights     */
   --clay:     #C79A80; /* accent, used sparingly     */
 
-  --moss-deep: #5B6850;
+  --moss-deep: #505c46;
   --charcoal-soft: #5C534B;
   --hairline: rgb(57 50 44 / 0.14);
   --hairline-light: rgb(236 230 217 / 0.18);
@@ -188,7 +188,7 @@ textarea {
   gap: 0.75em;
   padding: 1.05em 1.8em;
   border-radius: var(--radius-pill);
-  background: var(--moss);
+  background: var(--clay);
   color: var(--oat);
   font-size: 1rem;
   font-weight: 500;
@@ -239,14 +239,6 @@ textarea {
   outline-offset: 3px;
 }
 
-/* Split text helpers: SplitText line masks */
-.line-mask {
-  overflow: clip;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
-}
-
-
 /* ── Grain — a quiet analogue texture over everything ─────── */
 .grain {
   position: fixed;
@@ -279,15 +271,6 @@ textarea {
   transform: translateY(-200%);
 }
 .skipLink:focus-visible { transform: none; }
-
-.visuallyHidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
 
 @media (prefers-reduced-motion: reduce) {
   .grain { animation: none; }

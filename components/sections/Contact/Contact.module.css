@@ -25,22 +25,6 @@
   color: var(--charcoal-soft);
 }
 
-.email {
-  align-self: flex-start;
-  margin-top: var(--space-md);
-  font-family: var(--font-serif);
-  font-size: clamp(1.3rem, 1rem + 1vw, 2rem);
-  color: var(--moss-deep);
-  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
-  transition: background-size 500ms var(--ease-out), color var(--duration) var(--ease);
-}
-
-.email:hover {
-  color: var(--tide);
-  background-size: 0% 1px;
-  background-position: 100% 100%;
-}
-
 .formCard {
   padding: clamp(1.5rem, 3vw, 2.75rem);
   background: var(--bone);

@@ -3,7 +3,7 @@ import MobileNav from "@/components/Nav/MobileNav";
 import Footer from "@/components/Footer/Footer";
 import SmoothScroll from "@/components/SmoothScroll/SmoothScroll";
 import ScrollAnimations from "@/components/ScrollAnimations/ScrollAnimations";
-import Cursor from "@/components/Cursor/Cursor";
+
 import JsonLd from "@/components/JsonLd/JsonLd";
 import { site } from "@/src/config/site";
 import { sans, display, hand } from "./fonts";
@@ -78,7 +78,10 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang={site.lang} className={`${sans.variable} ${display.variable} ${hand.variable}`}>
+    <html
+      lang={site.lang}
+      className={`${sans.variable} ${display.variable} ${hand.variable}`}
+    >
       <body>
         <JsonLd />
         <a href="#main" className="skipLink">
@@ -91,7 +94,7 @@ export default function RootLayout({ children }) {
           <Footer />
           <ScrollAnimations />
         </SmoothScroll>
-        <Cursor />
+
         <div className="grain" aria-hidden="true" />
       </body>
     </html>

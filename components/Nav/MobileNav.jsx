@@ -98,7 +98,7 @@ export default function MobileNav() {
           </ul>
 
           <div className={styles.foot} data-mfoot>
-            <Waves intensity={0.7} swellOnScroll={false} />
+            <Waves intensity={0.7} />
             <div className={styles.footRow}>
               {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
               <span>{site.address.locality}</span>

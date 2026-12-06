@@ -2,14 +2,13 @@
 
 import { useRef } from "react";
 import { gsap, useGSAP, MOTION_OK } from "@/src/lib/gsap";
-import { wavePath } from "@/src/lib/wave";
 import AnchorLink from "@/components/AnchorLink/AnchorLink";
 import styles from "./Services.module.css";
 
 /*
  * What we help with — four clear paths, no service maze.
- * Desktop: the section pins and the cards travel sideways as you scroll,
- * with a wave progress line underneath. Mobile: a simple stack.
+ * Desktop: the section pins and the cards travel sideways as you scroll.
+ * Mobile: a simple stack.
  */
 const SERVICES = [
   {
@@ -61,8 +60,6 @@ const SERVICES = [
   },
 ];
 
-const PROGRESS_PATH = wavePath({ width: 1000, height: 30, amp: 7, freq: 6, points: 160 });
-
 export default function Services() {
   const root = useRef(null);
 
@@ -73,7 +70,20 @@ export default function Services() {
 
       mm.add(`${MOTION_OK} and (min-width: 1025px)`, () => {
         const track = q("[data-track]")[0];
-        const distance = () => track.scrollWidth - window.innerWidth;
+        const cards = q("[data-service]");
+        const lastCard = cards[cards.length - 1];
+
+        // Travel until the last card's centre lines up with the viewport's
+        // centre (rather than until the track's right edge hits the screen
+        // edge). offsetLeft ignores transforms, so the track's current x and
+        // the card tilt don't skew it. The card's offsetLeft is measured from
+        // the track (will-change makes it the offset parent), so add the
+        // track's own offset within the full-width .pin.
+        const distance = () =>
+          track.offsetLeft +
+          lastCard.offsetLeft +
+          lastCard.offsetWidth / 2 -
+          window.innerWidth / 2;
 
         const tl = gsap.timeline({
           scrollTrigger: {
@@ -86,12 +96,7 @@ export default function Services() {
           },
         });
 
-        tl.to(track, { x: () => -distance(), ease: "none" }, 0).fromTo(
-          q("[data-progress]"),
-          { drawSVG: "0%" },
-          { drawSVG: "100%", ease: "none" },
-          0,
-        );
+        tl.to(track, { x: () => -distance(), ease: "none" });
 
         // Cards gently tilt as they travel, settling flat in the centre.
         q("[data-service]").forEach((card) => {
@@ -137,7 +142,7 @@ export default function Services() {
             <h2 data-split>Four clear ways we can help.</h2>
             <p className={styles.introText}>
               No maze of service names. Pick the one that sounds most like where
-              you are — and if you&apos;re not sure, that&apos;s what a chat is for.
+              you are and if you&apos;re not sure, we can talk it through.
             </p>
             <p className={styles.hint} aria-hidden="true">
               Keep scrolling <span>→</span>
@@ -168,20 +173,11 @@ export default function Services() {
                 </ul>
               </div>
 
-              <AnchorLink
-                to="contact"
-                className={styles.cardLink}>
+              <AnchorLink to="contact" className={styles.cardLink}>
                 Let&apos;s talk about this <span aria-hidden="true">→</span>
               </AnchorLink>
             </article>
           ))}
-        </div>
-
-        <div className={styles.progress} aria-hidden="true">
-          <svg viewBox="0 0 1000 30" preserveAspectRatio="none">
-            <path className={styles.progressBg} d={PROGRESS_PATH} />
-            <path className={styles.progressLine} d={PROGRESS_PATH} data-progress />
-          </svg>
         </div>
       </div>
     </section>

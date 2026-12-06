@@ -25,20 +25,6 @@
   gap: var(--space-lg);
 }
 
-.blob {
-  display: grid;
-  place-items: center;
-  width: 4.5rem;
-  height: 4.5rem;
-  padding-top: 1.2rem;
-  border-radius: 58% 42% 47% 53% / 52% 61% 39% 48%;
-  background: var(--tide);
-  color: var(--oat);
-  font-family: var(--font-serif);
-  font-size: 4.5rem;
-  line-height: 1;
-}
-
 .pull {
   font-family: var(--font-serif);
   font-size: clamp(2rem, 1.2rem + 2.8vw, 4.2rem);
@@ -77,6 +63,11 @@
   align-items: center;
   gap: var(--space-md);
   margin-top: var(--space-xl);
+
+position: absolute;
+bottom:2rem;
+
+
 }
 
 .ctrl {
@@ -109,6 +100,11 @@
 @media (max-width: 900px) {
   .stage {
     grid-template-columns: 1fr;
+  }
+
+  .controls {
+    position: relative;
+
   }
 }
 
