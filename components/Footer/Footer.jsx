@@ -45,7 +45,7 @@ export default function Footer() {
       <div className={styles.inner} data-footer-inner>
         <div className={styles.top}>
           <div className={styles.cta}>
-            <p className={styles.ctaTitle}>Got a people question?</p>
+            <p className={styles.ctaTitle}>Got a question?</p>
             <AnchorLink to="contact" className="button light" data-magnetic>
               Let&apos;s talk <span className="arrow">→</span>
             </AnchorLink>

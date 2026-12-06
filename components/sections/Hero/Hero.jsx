@@ -116,7 +116,6 @@ export default function Hero() {
           </div>
 
           <div className={styles.bottom}>
-            {/* The page's one <h1> — keep it saying what Swell does. */}
             <h1 className={styles.headline} data-split>
               Common-sense HR shaped around{" "}
               <span className={styles.highlight}>you.</span>

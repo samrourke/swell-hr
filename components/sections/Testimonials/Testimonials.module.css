@@ -25,7 +25,20 @@
   gap: var(--space-lg);
 }
 
-.pull {
+.pullStack {
+  display: grid;
+}
+
+.pullStack > * {
+  grid-area: 1 / 1;
+}
+
+.pullGhost {
+  visibility: hidden;
+}
+
+.pull,
+.pullGhost {
   font-family: var(--font-serif);
   font-size: clamp(2rem, 1.2rem + 2.8vw, 4.2rem);
   font-weight: 350;
@@ -46,16 +59,34 @@
   color: var(--moss);
 }
 
+/* The full story sits in a box of fixed height, so switching between a
+   short and a long review never shifts the layout. Longer stories scroll
+   inside it (data-lenis-prevent lets the wheel through). */
 .body {
+  --fade: var(--oat);
   display: flex;
   flex-direction: column;
   gap: var(--space-md);
+  height: min(30rem, 70svh);
   padding: clamp(1.5rem, 2.6vw, 2.5rem);
-  background: var(--oat);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--tide) transparent;
   border: 1px solid var(--hairline);
   border-radius: var(--radius-md);
   color: var(--charcoal-soft);
   font-size: 0.98rem;
+
+  /* Scroll shadows: soft edges appear only when there's more to read
+     above or below. The "local" covers scroll with the text and hide
+     the "scroll" shadows once you reach either end. */
+  background:
+    linear-gradient(var(--fade) 40%, transparent) top / 100% 3rem no-repeat local,
+    linear-gradient(transparent, var(--fade) 60%) bottom / 100% 3rem no-repeat local,
+    radial-gradient(farthest-side at 50% 0, rgb(57 50 44 / 0.12), transparent) top / 100% 1rem no-repeat scroll,
+    radial-gradient(farthest-side at 50% 100%, rgb(57 50 44 / 0.12), transparent) bottom / 100% 1rem no-repeat scroll,
+    var(--fade);
 }
 
 .controls {
@@ -102,19 +133,11 @@ bottom:2rem;
     grid-template-columns: 1fr;
   }
 
+  .body {
+    height: min(26rem, 65svh);
+  }
+
   .controls {
     position: relative;
-
-  }
-}
-
-@media (min-width: 901px) {
-  /* Long stories scroll inside the card rather than stretching the page */
-  .body {
-    max-height: 30rem;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    scrollbar-width: thin;
-    scrollbar-color: var(--tide) transparent;
   }
 }

@@ -3,7 +3,7 @@
   z-index: 1;
   margin-top: calc(var(--radius-lg) * -1);
   padding-top: var(--radius-lg);
-  background: var(--charcoal);
+  background: var(--tide);
   color: var(--bone);
   overflow: clip;
 }

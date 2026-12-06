@@ -73,6 +73,7 @@ export default function Testimonials() {
     const split = SplitText.create(q("[data-pull]"), {
       type: "lines",
       mask: "lines",
+      linesClass: "split-line",
     });
 
     gsap
@@ -84,7 +85,7 @@ export default function Testimonials() {
         },
       })
       .to(split.lines, {
-        yPercent: -110 * dir,
+        yPercent: -140 * dir, // clears the padded mask
         stagger: 0.05,
         duration: 0.5,
         ease: "power3.in",
@@ -110,6 +111,7 @@ export default function Testimonials() {
       const split = SplitText.create(q("[data-pull]"), {
         type: "lines",
         mask: "lines",
+        linesClass: "split-line",
       });
 
       gsap
@@ -120,7 +122,7 @@ export default function Testimonials() {
           },
         })
         .from(split.lines, {
-          yPercent: 110 * dir,
+          yPercent: 140 * dir,
           stagger: 0.07,
           duration: 0.9,
           ease: "expo.out",
@@ -156,9 +158,19 @@ export default function Testimonials() {
 
       <div className={styles.stage} aria-live="polite">
         <div className={styles.left}>
-          <blockquote className={styles.pull} data-pull key={`p${index}`}>
-            {quote.pull}
-          </blockquote>
+          {/* Every pull quote is stacked in one grid cell, with only the
+              current one visible, so the column is always as tall as the
+              longest quote and the layout doesn't jump between reviews. */}
+          <div className={styles.pullStack}>
+            {QUOTES.map((q) => (
+              <p key={q.name} className={styles.pullGhost} aria-hidden="true">
+                {q.pull}
+              </p>
+            ))}
+            <blockquote className={styles.pull} data-pull key={`p${index}`}>
+              {quote.pull}
+            </blockquote>
+          </div>
           <p className={styles.cite} data-cite>
             <strong>{quote.name}</strong>
             <span>{quote.role}</span>

@@ -112,8 +112,6 @@
 .headline {
   font-size: clamp(2.1rem, 1.2rem + 3vw, 4.6rem);
   max-width: 14ch;
-  /* Room for descenders inside SplitText's line masks */
-  padding-bottom: 0.05em;
 }
 
 .aside {

@@ -75,8 +75,8 @@ export default function Statement() {
 
       <p className={styles.text} data-statement>
         HR isn&apos;t one size fits all. What&apos;s right for another business
-        may not work for you, so we start by listening — then shape support
-        around what <span className={styles.highlight}>your</span> team actually
+        may not work for you, so we start by listening and then shape support
+        around what your team <span className={styles.highlight}>actually</span>
         needs.
       </p>
     </section>

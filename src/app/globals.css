@@ -220,7 +220,7 @@ textarea {
 .button:hover .arrow { transform: translateX(0.25em) rotate(-8deg); }
 
 .button.ghost {
-  background: transparent;
+  background: var(--oat);
   color: var(--charcoal);
   box-shadow: inset 0 0 0 1px var(--hairline);
 }
@@ -233,10 +233,25 @@ textarea {
 .button.light::before { background: var(--clay); }
 
 
+
+
 /* ── Misc ─────────────────────────────────────────────────── */
 :focus-visible {
   outline: 2px solid var(--tide);
   outline-offset: 3px;
+}
+
+/* SplitText line masks: extra room so descenders (y, g, p) and tall
+   ascenders aren't clipped, without changing the line spacing.
+   All the compensation sits on the bottom margin, because a negative
+   bottom margin and the next line's negative top margin would collapse
+   into one (the larger wins) and push every split line 0.12em apart,
+   so the text would jump when a split is reverted. The translate moves
+   the box back up by the top padding so the text keeps its place. */
+.split-line-mask {
+  padding-block: 0.12em 0.25em;
+  margin-bottom: -0.37em;
+  translate: 0 -0.12em;
 }
 
 /* ── Grain — a quiet analogue texture over everything ─────── */
