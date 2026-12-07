@@ -6,6 +6,8 @@
   justify-content: flex-end;
   padding: clamp(6.5rem, 12vh, 9rem) var(--gutter) clamp(2rem, 5vh, 3.5rem);
   overflow: clip;
+  background: var(--tide);
+  color: var(--oat);
 }
 
 .inner {
@@ -59,7 +61,7 @@
   padding: 0.75rem;
   background: var(--oat);
   border-radius: var(--radius-md);
-  rotate: 3deg;
+
   box-shadow:
     0 1px 0 rgb(255 255 255 / 0.6) inset,
     0 30px 60px -24px rgb(57 50 44 / 0.45);
@@ -106,7 +108,7 @@
 .highlight {
   position: relative;
   display: inline-block;
-  color: var(--moss-deep);
+  color: var(--oat);
 }
 
 .headline {
@@ -119,7 +121,7 @@
   flex-direction: column;
   gap: var(--space-lg);
   max-width: 34rem;
-  color: var(--charcoal-soft);
+  color: var(--oat);
 }
 
 .actions {
